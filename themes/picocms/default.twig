@@ -1,0 +1,30 @@
+{% include 'includes/documentHeader.twig' %}
+<head>
+
+    {% include 'includes/headInclude.twig' %}
+    <title>{% if meta.title %}{{ meta.title }} | {{ site_title }}{% else %}{{ site_title }} - {{ config.description }}{% endif %}</title>
+    {% if current_page %}
+        <link href="{{ current_page.url }}" rel="canonical" />
+    {% endif %}
+
+</head>
+<body class="full-layout default-layout">
+
+    <div class="body-wrapper">
+        <div class="top-wrapper">
+            {% include 'includes/pageHeader.twig' %}
+        </div>
+
+        <div class="light-wrapper">
+            <div class="inner">
+                {% include 'includes/pageHeadline.twig' %}
+
+                {{ content }}
+            </div>
+        </div>
+
+        {% include 'includes/pageFooter.twig' %}
+    </div>
+
+</body>
+{% include 'includes/documentFooter.twig' %}

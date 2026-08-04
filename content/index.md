@@ -1,0 +1,37 @@
+---
+title: Home
+template: cover
+---
+
+<div class="dark-wrapper">
+    <div class="inner">
+        <div class="box-wrapper">
+            <div class="one-third box"> <i class="icon-thumbs-up special"></i>
+                <h3>Stupidly Simple</h3>
+                <p>Pico makes creating and maintaining a website as simple as editing text files.</p>
+            </div>
+            <div class="one-third box"> <i class="icon-gauge special"></i>
+                <h3>Blazing Fast</h3>
+                <p>Pico is seriously lightweight and doesn't use a database, making it super fast.</p>
+            </div>
+            <div class="one-third box last"> <i class="icon-database special"></i>
+                <h3>No Database</h3>
+                <p>Pico is a "flat file" CMS, meaning no database woes, no MySQL queries, nothing.</p>
+            </div>
+            <div class="clear"></div><br />
+            <div class="one-third box"> <i class="icon-font special"></i>
+                <h3>Markdown Formatting</h3>
+                <p>Edit your website in your favourite text editor using simple <a href="https://daringfireball.net/projects/markdown/syntax" target="_blank">Markdown</a> formatting.</p>
+            </div>
+            <div class="one-third box"> <i class="icon-brush special"></i>
+                <h3>Twig Templates</h3>
+                <p>Pico uses the <a href="https://twig.symfony.com" target="_blank">Twig</a> templating engine, for powerful and flexible themes.</p>
+            </div>
+            <div class="one-third box last"> <i class="icon-flow-branch special"></i>
+                <h3>Open Source</h3>
+                <p>Pico is completely free and open source, released under the <a href="{{ base_url }}/blob/LICENSE.md" target="_blank">MIT license</a>.</p>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>

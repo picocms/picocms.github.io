@@ -1,0 +1,30 @@
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../components/pico",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../components/pico-theme",
+            "options": { "symlink": true }
+        },
+        {
+            "type": "path",
+            "url": "../components/pico-deprecated",
+            "options": { "symlink": true }
+        }
+    ],
+    "require": {
+        "picocms/pico": "dev-pico-3.0",
+        "picocms/pico-theme": "dev-pico-3.0",
+        "picocms/pico-deprecated": "dev-pico-3.0",
+        "picocms/composer-installer": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "picocms/composer-installer": true
+        }
+    }
+}

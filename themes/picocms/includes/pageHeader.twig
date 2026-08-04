@@ -1,0 +1,18 @@
+<header>
+    <div class="inner">
+        <div class="logo"><a href="{{ base_url }}/">Pico</a></div>
+
+        <nav id="menu" class="menu">
+            <ul id="tiny">
+                {% for page in pages(depthOffset=-1) %}
+                    {% if not page.hidden %}
+                        <li{% if page.id == current_page.id %} class="active"{% endif %}>
+                            <a href="{{ page.url }}">{{ page.title ?: page.id }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </nav>
+        <div class="clear"></div>
+    </div>
+</header>
