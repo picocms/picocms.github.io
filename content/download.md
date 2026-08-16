@@ -9,7 +9,7 @@ PicoComposer: https://github.com/picocms/pico-composer
 ---
 
 <p class="aligncenter">
-    <a href="%config.gh_project_url%/releases/latest" class="button">Download Pico %config.version-name%</a>
+    <a href="%config.gh_project_url%/releases/latest" class="button">Download Pico %config.version_name%</a>
 </p>
 
 ---

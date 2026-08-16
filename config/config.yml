@@ -60,16 +60,17 @@ DummyPlugin.enabled: false          # Force the plugin "DummyPlugin" to be disab
 title: Pico # The title of your website
 description:  A stupidly simple, blazing fast, flat file CMS.  # The description of your website
 
-version-full: 2.1.4
-version-name: 2.1.4
-version-milestone: 2.1
-version-stability: stable
-version-id: 20104
-version-major: 2
-version-minor: 1
-version-patch: 4
-version-suffix:
-version-build:
+version: 2
+version_full: 2.1.4
+version_name: 2.1.4
+version_milestone: 2.1
+version_stability: stable
+version_id: 20104
+version_major: 2
+version_minor: 1
+version_patch: 4
+version_suffix:
+version_build:
 
 gh_project_url: https://github.com/picocms/Pico
 gh_project_branch: master
