@@ -13,8 +13,8 @@
 <div class="portfolio-wrapper showcase {{ portfolio_class }}">
     <ul class="filter">
         <li><a class="active" href="#" data-filter="*">All</a></li>
-        {% for category in categories %}
-            <li><a href="#" data-filter=".{{ category[0] }}">{{ category[1] }}</a></li>
+        {% for key, category in categories %}
+            <li><a href="#" data-filter=".{{ key }}">{{ category }}</a></li>
         {% endfor %}
     </ul>
     <ul class="items col4">
@@ -30,10 +30,10 @@
             {% set itemInfo %}
                 {% if item.info %}
                     <ul class="item-info">
-                        {% for info in item.info %}
+                        {% for key, info in item.info %}
                             <li>
-                                {% if info[0][0:1] != '_' %}<span class="lite1">{{ info[0] | markdown | replace({'<p>': '', '</p>': ''}) | trim }}:</span> {% endif %}
-                                {{ info[1] | markdown | replace({'<p>': '', '</p>': ''}) }}
+                                {% if key != '_' %}<span class="lite1">{{ key | markdown | replace({'<p>': '', '</p>': ''}) | trim }}:</span> {% endif %}
+                                {{ info | markdown | replace({'<p>': '', '</p>': ''}) | raw  }}
                             </li>
                         {% endfor %}
                     </ul>
@@ -91,7 +91,7 @@
                     <div class="item-details">
                         {{ itemHeading | raw }}
                         {{ itemInfo | raw }}
-                        {{ item.content | raw }}
+                        {{ item.content | markdown }}
                         {{ itemButton | raw }}
                     </div>
                 {% else %}
@@ -102,7 +102,7 @@
                     </div>
                     <div class="content">
                         {{ itemImage | raw }}
-                        {{ item.content | raw }}
+                        {{ item.content | markdown }}
                     </div>
                 {% endif %}
                 <div class="clear"></div>

@@ -18,8 +18,8 @@
         <div class="light-wrapper">
             <div class="inner">
                 {% include 'includes/pageHeadline.twig' %}
+                {{ include(template_from_string(content)) }}
 
-                {{ content }}
             </div>
         </div>
 

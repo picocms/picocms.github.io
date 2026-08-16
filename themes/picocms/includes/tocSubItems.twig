@@ -1,14 +1,14 @@
-{% for subItem in subItems %}
-    {% if subItem[0] != '_title' %}
+{% for key, subItem in subItems %}
+    {% if key != '_title' %}
         <li>
-            {% if subItem[1]['_title'] %}
-                <a href="{{ tocBaseUrl }}#{{ subItem[0] }}">{{ subItem[1]['_title'] | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
+            {% if subItem._title %}
+                <a href="{{ tocBaseUrl }}#{{ key }}">{{ subItem._title | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
                 <ul>
-                    {% set subItems = subItem[1] %}
+                    {% set subItems = subItem %}
                     {% include 'includes/tocSubItems.twig' %}
                 </ul>
             {% else %}
-                <a href="{{ tocBaseUrl }}#{{ subItem[0] }}">{{ subItem[1] | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
+                <a href="{{ tocBaseUrl }}#{{ key }}">{{ subItem | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
             {% endif %}
         </li>
     {% endif %}

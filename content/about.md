@@ -15,8 +15,9 @@ toc:
     plugins-extend-picos-php: Plugins Extend Pico's PHP
   pico-is-open-source: Pico is Open Source
   getting-started: Getting Started
-nav-url: /about/
+nav-url: /?about
 nav: 2
+string_load: true
 galleries:
   logo:
     style: magnify
@@ -24,8 +25,8 @@ galleries:
       -
         heading: Pico's official logo
         description: Stupidly simple and blazing fast, making the web easy.
-        thumbnail: /style/images/docs/about/thumbnails/logo.png
-        fullsize: /style/images/docs/about/fullsize/logo.png
+        thumbnail: themes/picocms/images/docs/about/thumbnails/logo.png
+        fullsize: themes/picocms/images/docs/about/fullsize/logo.png
         styles: "float: right; margin-left: 2em; border: 1px solid #CCC;"
   workflow:
     headline: Pico's Workflow
@@ -37,42 +38,42 @@ galleries:
         description: |
           Simply upload Pico's files to your server and you're done!<br>
           This is what Pico's folder looks like after installation.
-        thumbnail: /style/images/docs/about/thumbnails/pico_folder.png
-        fullsize: /style/images/docs/about/fullsize/pico_folder.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/pico_folder.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/pico_folder.png
       -
         heading: Configuration is Easy Too!
         description: Configuring Pico is as simple as uncommenting a few lines in the included config template.
-        thumbnail: /style/images/docs/about/thumbnails/config.png
-        fullsize: /style/images/docs/about/fullsize/config.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/config.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/config.png
       -
         heading: Your Content, Your Way
         description: |
           Creating content with Pico is easy.  You simply create Markdown files and they become pages on your website.<br>
           You can also organize your content however you'd like, just create some folders.<br>
           Here's an example of a content folder in Pico.  This one is from a writing website.
-        thumbnail: /style/images/docs/about/thumbnails/content_folder.png
-        fullsize: /style/images/docs/about/fullsize/content_folder.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/content_folder.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/content_folder.png
       -
         heading: Web Pages Made Easy
         description: |
           Creating content with Markdown couldn't be easier.<br>
           While Markdown makes formatting simple, HTML can also be used if you need more advanced options.
-        thumbnail: /style/images/docs/about/thumbnails/editing_markdown.png
-        fullsize: /style/images/docs/about/fullsize/editing_markdown.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/editing_markdown.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/editing_markdown.png
       -
         heading: Theming your Site with Twig
         description: |
           Editing an HTML/Twig theme isn't so scary.<br>
           Pico's default theme is rather simplistic, but Twig's power will allow you to go above and beyond the confines of a standard HTML page.
-        thumbnail: /style/images/docs/about/thumbnails/theme_template.png
-        fullsize: /style/images/docs/about/fullsize/theme_template.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/theme_template.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/theme_template.png
       -
         heading: Developing Plugins with PHP
         description: |
           If you know PHP and you'd like to add some functionality to Pico, you can create a plugin!<br>
           Pico's DummyPlugin provides a great base for coding your own.
-        thumbnail: /style/images/docs/about/thumbnails/dummy_plugin.png
-        fullsize: /style/images/docs/about/fullsize/dummy_plugin.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/dummy_plugin.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/dummy_plugin.png
   themes:
     headline: Community Themes
     description: Ready-to-go, community developed themes to customize your Pico website.
@@ -83,36 +84,36 @@ galleries:
         description: |
           It's a bit bare... but that's intentional!<br>
           The default theme isn't meant for production use, it's actually a template for you to design your own theme around!
-        thumbnail: /style/images/docs/about/thumbnails/default_theme.png
-        fullsize: /style/images/docs/about/fullsize/default_theme.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/default_theme.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/default_theme.png
       -
         heading: NotePaper
         description: "[NotePaper](http://notepaper.mayamcdougall.me) - A highly customizable theme, designed exclusively for Pico."
-        thumbnail: /style/images/docs/about/thumbnails/notepaper.jpg
-        fullsize: /style/images/docs/about/fullsize//notepaper.jpg
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/notepaper.jpg
+        fullsize: /themes/picocms/images/docs/about/fullsize//notepaper.jpg
       -
         heading: Identity
         description: "[Identity](https://html5up.net/identity/) theme from [HTML5 UP](https://html5up.net/), [ported to Pico](https://github.com/BesrourMS/Identity)."
-        thumbnail: /style/images/docs/about/thumbnails/identity.jpg
-        fullsize: /style/images/docs/about/fullsize/identity.jpg
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/identity.jpg
+        fullsize: /themes/picocms/images/docs/about/fullsize/identity.jpg
       -
         heading: SimpleTwo
         description: "[SimpleTwo](https://github.com/sonst-was/simpleTwo) is a simple theme with two columns for picoCMS."
-        thumbnail: /style/images/docs/about/thumbnails/simpletwo.png
-        fullsize: /style/images/docs/about/fullsize/simpletwo.png
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/simpletwo.png
+        fullsize: /themes/picocms/images/docs/about/fullsize/simpletwo.png
       -
         heading: Magazine
         description: "[Magazine](https://freehtml5.co/preview/?item=magazine-free-html5-bootstrap-template) theme from [FreeHTML5.co](https://freehtml5.co/), [ported to Pico](https://github.com/BesrourMS/magazine)."
-        thumbnail: /style/images/docs/about/thumbnails/magazine.jpg
-        fullsize: /style/images/docs/about/fullsize/magazine.jpg
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/magazine.jpg
+        fullsize: /themes/picocms/images/docs/about/fullsize/magazine.jpg
       -
         heading: Clean Blog
         description: "[Clean Blog](https://startbootstrap.com/template-overviews/clean-blog/) theme from [Start Bootstrap](https://startbootstrap.com/), [ported to Pico](https://github.com/BesrourMS/clean-blog)."
-        thumbnail: /style/images/docs/about/thumbnails/clean_blog.jpg
-        fullsize: /style/images/docs/about/fullsize/clean_blog.jpg
+        thumbnail: /themes/picocms/images/docs/about/thumbnails/clean_blog.jpg
+        fullsize: /themes/picocms/images/docs/about/fullsize/clean_blog.jpg
 ---
 
-{% include gallery.html gallery='logo' %}
+{% include 'includes/gallery.twig' with  {'gallery' : 'logo'} %}
 
 Pico is a stupidly simple, blazing fast, flat file CMS.  That's definitely a mouthful, what does it even mean?  In the most basic sense, it means that there is no administration backend or database to deal with. You simply create markdown files in the content folder and those files become your pages.  There's *much* more to Pico than that though.
 
@@ -122,7 +123,7 @@ That being said, Pico is incredibly extendable and customizable.  With a very sm
 
 Now let's dive into what makes Pico different from other solutions.
 
-## A Flat File CMS
+## A Flat File CMS  {#a-flat-file-cms}
 
 Pico is a Content Management System, or CMS.  If you've heard the term before, it's likely in the context of WordPress, Joomla, Drupal or many of the other popular CMS's on the block.  A Content Management System makes creating a beautiful and well-organized website easy and frustration free.  It can also help those without extensive knowledge of programming on the web to achieve the same professional quality website as those that do.
 
@@ -136,9 +137,9 @@ If you've ever found yourself frustrated, trying to navigate the complicated adm
 
 There really isn't much more to say about it.  The beauty of Pico is in its simplicity.  If you want to create a new page, you make a new file.  That's it.  But that's far from the end of the story.  Despite Pico's simplicity, you'll find it incredibly powerful, and ready to take on any task.
 
-{% include gallery.html gallery='workflow' %}
+{% include 'includes/gallery.twig' with {'gallery' : 'workflow'} %}
 
-## Web Pages Without HTML
+## Web Pages Without HTML {#web-pages-without-html}
 
 Writing HTML is annoying.  Traditionally, if you wanted to build a web page, you had no choice but to fumble around with HTML.  Every paragraph of your site would be contained in a <code><strong>&lt;p&gt;</strong>paragraph tag<strong>&lt;/p&gt;</strong></code>, links would have an <code><strong>&lt;a&nbsp;href="https://example.com"&gt;</strong>anchor tag<strong>&lt;/a&gt;</strong></code> wrapped around them, and lists would require a heck of a lot of <code><strong>&lt;li&gt;</strong>list item tags<strong>&lt;/li&gt;</strong></code>, a pair around each item.  If you've written a traditional HTML page before, you know how this can be a tedious, repetitive, and error-prone process.
 
@@ -146,7 +147,7 @@ That's where a CMS comes in, allowing you the freedom to write a page the same w
 
 Pico is no different.  It leverages Markdown to provide quick and uncomplicated formatting and uses YAML to manage your metadata.  Every page is just a plain text file that you can open in any editor.  Once you understand the basics (and maybe you already do), you'll be churning out pages in no time at all.
 
-### Markdown Makes Formatting Easy
+### Markdown Makes Formatting Easy {#markdown-makes-formatting-easy}
 
 Part of Pico's simplicity comes from the use of Markdown for formatting your pages.  According to its creator, John Gruber, "Markdown allows you to write using an easy-to-read, easy-to-write plain text format, then convert it to structurally valid XHTML (or HTML)."
 
@@ -161,10 +162,10 @@ You can learn how to use Markdown in its official documentation at [Daring Fireb
 
 Welcome to Sally's Flower Shop.  We have a *large* assortment to chose from.
 
-Please browse our [catalog](%base_url%?catalog) for an extensive selection of flowers.
+Please browse our [catalog](%-%?catalog) for an extensive selection of flowers.
 Our catalog also contains some varieties not found in our store which we can ship to you for free!
 
-![hydrangea](%base_url%/assets/hydrangea.jpg)
+![hydrangea](%-%/assets/hydrangea.jpg)
 
 This week, the following varieties are on sale:
 
@@ -178,7 +179,7 @@ All sale prices are highlighted in the catalog for quick reference.
 Due to the limited window of delivery, we are unable to offer any refunds.
 ```
 
-### Control Your Metadata With YAML
+### Control Your Metadata With YAML  {#control-your-metadata-with-yaml}
 
 As we covered earlier, all of Pico's content is stored in flat files.  This includes the Metadata for your pages as well.
 
@@ -209,23 +210,23 @@ social:
 ---
 ```
 
-## Flexibility and Customization
+## Flexibility and Customization {#flexibility-and-customization}
 
 Pico's code base aims to be just as "stupidly simple" as Pico is easy to use.  While the core of Pico remains slim and lightweight, Pico has two very large avenues of customization, [Themes][] and [Plugins][].
 
 These aren't just new "skins" or "widgets" you can apply to your website either.  These underlying technologies are *powerful* frameworks you can leverage to make your website truly unique.
 
-### Theming With Twig Templates
+### Theming With Twig Templates {#theming-with-twig-templates}
 
 Pico's default theme is *not* intended for production use.  It is provided as a great, but minimal starting place for you to develop your own customized website.  If you aren't familiar with HTML, fear not, we have an ever-growing variety of community-created themes available on our [themes][Themes] page.
 
 Pico's themes are built using [Twig Templates][Twig].  Twig is a template engine which provides an easy and powerful way to customize your website.  You can use small amounts of Twig to add dynamic content to a mostly-static HTML website, or use large amounts of Twig to build in some really incredible features.  Twig is so powerful that you'll find it can accomplish most tasks by itself, eliminating the need for plugins.  You can find more information on making your own templates in [Twig's Documentation][TwigDocs] and see how they relate to Pico in our own [Documentation][DocsThemes].
 
-{% include gallery.html gallery='themes' %}
+{% include 'includes/gallery.twig' with {'gallery' : 'themes'}%}
 
 And if that's still not enough creative power for you, you can check out Pico's Plugin system.
 
-### Plugins Extend Pico's PHP
+### Plugins Extend Pico's PHP {#plugins-extend-picos-php}
 
 Pico's Plugin system allows for users to extend Pico's functionality by hooking in their own PHP code.  Along with Themes, we also have a growing library of community-developed plugins you can use to add new features to your Pico site.  You can find these plugins [here on our site][Plugins], and even more on [our wiki][WikiPlugins].
 
@@ -237,27 +238,27 @@ Pico provides an extensive list of events you can hook into.  Just have a look a
 
 Don't worry if you don't understand any of this tech talk, you don't have to be a developer to use Pico.  *Using* a plugin requires no more than copying a `.php` file to your `plugins/` directory.  Really, it's that simple!  However, if you're a developer, you will immediately notice how easy developing plugins for Pico is.  You don't have to pore over hundreds of pages of documentation, you can just start developing.
 
-## Pico is Open Source
+## Pico is Open Source {#pico-is-open-source}
 
 Best of all, Pico is open source software!  This means that Pico is, and always will be free.  Free to use, and free to modify.  Pico is released under the [MIT license][License].
 
 Because Pico is open source, we welcome and appreciate any contributions.  If you'd like to help make Pico better, please check out the [Contribute][] section of our documentation.  We'd love to have your help.
 
-## Getting Started
+## Getting Started {#getting-started}
 
 Ready to try Pico for yourself?  Head on over to our [Download][] page to get yourself a copy.  You can find more information on building your own Pico site in our [Documentation][Docs].  And of course, **we're here to help**!  If you require any assistance, or if you find a bug in Pico, let us know!  Check out the [Getting Help][GettingHelp] section of our Documentation for more details.  We appreciate your feedback!  Pico is a community-driven project and we need *your* feedback to keep making it better!
 
-[Docs]: {{ site.github.url }}/docs/
-[DocsYAML]: {{ site.github.url }}/docs#text-file-markup
-[DocsThemes]: {{ site.github.url }}/docs#themes
-[GettingHelp]: {{ site.github.url }}/docs/#getting-help
-[Download]: {{ site.github.url }}/download/
-[Contribute]: {{ site.github.url }}/docs/#contributing
-[License]: {{ site.gh_project_url }}/blob/{{ site.gh_project_branch }}/LICENSE.md
+[Docs]: %base_url%/?docs/
+[DocsYAML]: %base_url%/?docs#text-file-markup
+[DocsThemes]: %base_url%/?docs#themes
+[GettingHelp]: %base_url%/?docs/#getting-help
+[Download]: %base_url%/?download/
+[Contribute]: %base_url%/?docs/#contributing
+[License]: %config.gh_project_url%/blob/%config.gh_project_branch%/LICENSE.md
 
-[Themes]: {{ site.github.url }}/themes
-[Plugins]: {{ site.github.url }}/plugins
-[WikiPlugins]: {{ site.gh_project_url }}/wiki/Pico-Plugins
+[Themes]: %base_url%/themes
+[Plugins]: %base_url%/plugins
+[WikiPlugins]: %config.gh_project_url%/wiki/Pico-Plugins
 
 [WikiMarkdown]: https://en.wikipedia.org/wiki/Markdown
 [WikiMarkdownExample]: https://en.wikipedia.org/wiki/Markdown#Example
@@ -268,5 +269,5 @@ Ready to try Pico for yourself?  Head on over to our [Download][] page to get yo
 [TwigDocs]: https://twig.symfony.com/doc/
 [YAML]: https://en.wikipedia.org/wiki/YAML
 [Hooking]: https://en.wikipedia.org/wiki/Hooking
-[DraftsPluginExample]: {{ site.github.url }}/plugins/drafts-example/
-[DummyPlugin]: {{ site.gh_project_url }}/blob/{{ site.gh_project_branch }}/plugins/DummyPlugin.php
+[DraftsPluginExample]: %base_url%/plugins/drafts-example/
+[DummyPlugin]: %config.gh_project_url%/blob/%config.gh_project_branch%/plugins/DummyPlugin.php

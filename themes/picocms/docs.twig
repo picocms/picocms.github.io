@@ -41,7 +41,7 @@
                     {% endif %}
 
                     <a href="{{ editPageUrl }}" title="Open this documentation on GitHub">
-                        <img src="{{ base_url }}/style/images/GitHub-Mark-32px.png" alt="Open this documentation on GitHub" class="page-appendix-icon" />
+                        <img src="{{ theme_url }}/images/GitHub-Mark-32px.png" alt="Open this documentation on GitHub" class="page-appendix-icon" />
                     </a>
                     Found a typo? Something is wrong in this documentation? Just <a href="{{ editPageUrl }}">fork and edit</a> it!
                 {% endset %}
@@ -105,7 +105,11 @@
                             {% endfor %}
                         {% else %}
                             <!-- contents of {{ current_page.id }} -->
-                            {{ content }}
+                            {% if meta.string_load %}
+                                {{ include(template_from_string(content)) }}
+                            {% else %}
+                                {{ content }}
+                            {% endif %}
                         {% endif %}
                     {% endset %}
 
