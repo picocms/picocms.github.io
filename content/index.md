@@ -29,7 +29,7 @@ template: cover
             </div>
             <div class="one-third box last"> <i class="icon-flow-branch special"></i>
                 <h3>Open Source</h3>
-                <p>Pico is completely free and open source, released under the <a href="{{ base_url }}/blob/LICENSE.md" target="_blank">MIT license</a>.</p>
+                <p>Pico is completely free and open source, released under the <a href="%config.gh_project_url%/blob/%config.gh_project_branch%/LICENSE.md" target="_blank">MIT license</a>.</p>
             </div>
             <div class="clear"></div>
         </div>
