@@ -1,0 +1,141 @@
+{% set portfolio = portfolio is defined ? portfolio : meta.portfolio.items %}
+{% set categories = categories is defined ? categories : meta.portfolio.categories %}
+{% set default_view = view is defined ? view : null %}
+
+{% if 'themes' in current_page.url %}
+    {% set portfolio_class = 'themes' %}
+{% elseif 'plugins' in current_page.url %}
+    {% set portfolio_class = 'plugins' %}
+{% else %}
+    {% set portfolio_class = '' %}
+{% endif %}
+
+<div class="portfolio-wrapper showcase {{ portfolio_class }}">
+    <ul class="filter">
+        <li><a class="active" href="#" data-filter="*">All</a></li>
+        {% for key, category in categories %}
+            <li><a href="#" data-filter=".{{ key }}">{{ category }}</a></li>
+        {% endfor %}
+    </ul>
+    <ul class="items col4">
+        {% for item in portfolio %}
+            {% set itemIndex = loop.index %}
+            {% set itemOuterIndex0 = loop.index0 %}
+            {% set imageCount = item.images | length %}
+
+            {% set itemHeading %}
+                <h2>{{ item.heading | markdown | replace({'<p>': '', '</p>': ''}) }}</h2>
+            {% endset %}
+
+            {% set itemInfo %}
+                {% if item.info %}
+                    <ul class="item-info">
+                        {% for key, info in item.info %}
+                            <li>
+                                {% if key != '_' %}<span class="lite1">{{ key | markdown | replace({'<p>': '', '</p>': ''}) | trim }}:</span> {% endif %}
+                                {{ info | markdown | replace({'<p>': '', '</p>': ''}) | raw  }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endset %}
+
+            {% set itemButton %}
+                <a href="{{ item.link }}" class="button" target="_blank">
+                    {{ item.button | default(meta.portfolio.button | default('Learn More')) }}
+                </a>
+            {% endset %}
+
+            {% set itemImage %}
+                {% if imageCount > 0 %}
+                    <div {% if imageCount > 1 %}id="entry-{{ itemOuterIndex0 }}-carousel" class="image carousel slide"{% else %}class="image single"{% endif %}>
+                        {% if imageCount > 1 %}
+                            <div class="carousel-inner">
+                        {% endif %}
+
+                        {% for image in item.images %}
+                            {% if imageCount > 1 %}
+                                <div class="{% if loop.first %}active {% endif %}item">
+                            {% endif %}
+
+                            <img alt="" src="{{ base_url }}/{{ image }}" />
+                            <a href="{{ base_url }}/{{ image }}" class="fancybox-media" rel="item-{{ itemIndex }}">
+                                <span class="link"></span>
+                            </a>
+
+                            {% if imageCount > 1 %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if imageCount > 1 %}
+                            </div>
+                            <a class="carousel-control left" href="#entry-{{ itemOuterIndex0 }}-carousel" data-slide="prev"></a>
+                            <a class="carousel-control right" href="#entry-{{ itemOuterIndex0 }}-carousel" data-slide="next"></a>
+                        {% endif %}
+                    </div>
+                {% elseif meta.portfolio.defaultImage %}
+                    <div class="image default">
+                        <img alt="" src="{{ base_url }}/{{ meta.portfolio.defaultImage }}" />
+                    </div>
+                {% endif %}
+            {% endset %}
+
+            {% set view = item.view | default(default_view) | default(meta.portfolio.view) | default('jumbovision') %}
+
+            {% set itemData %}
+                {% if view == 'jumbovision' %}
+                    <div class="content">
+                        {{ itemImage | raw }}
+                    </div>
+                    <div class="item-details">
+                        {{ itemHeading | raw }}
+                        {{ itemInfo | raw }}
+                        {{ item.content | markdown }}
+                        {{ itemButton | raw }}
+                    </div>
+                {% else %}
+                    <div class="item-details">
+                        {{ itemHeading | raw }}
+                        {{ itemButton | raw }}
+                        {{ itemInfo | raw }}
+                    </div>
+                    <div class="content">
+                        {{ itemImage | raw }}
+                        {{ item.content | markdown }}
+                    </div>
+                {% endif %}
+                <div class="clear"></div>
+            {% endset %}
+
+            {% set itemClassNames = 'item ' ~ view ~ ' ' ~ (item.categories | join(' ')) ~ (not item.thumbnail ? ' defaultThumbnail' : '') %}
+            <li class="{{ itemClassNames }}" data-layout="{{ view }}" data-path="{{ item.relative_path }}" data-detailcontent="{{ itemData | e }}">
+                <a href="#">
+                    <div class="overlay">
+                        <div class="button-like">Learn More</div>
+                    </div>
+                    {% if 'themes' in current_page.url %}
+                        <img src="{{ base_url }}/{{ item.thumbnail | default(meta.portfolio.defaultThumbnail | default('style/images/defaultThumbnail.png')) }}" alt="" />
+                    {% endif %}
+                    <h3{% if 'cf' in item.categories or 'r2g' in item.categories %} class="with-labels"{% endif %}>
+                        {{ item.heading | markdown | replace({'<p>': '', '</p>': ''}) }}
+                        <span class="right-side">&nbsp;</span>
+                        {% if 'cf' in item.categories or 'r2g' in item.categories %}
+                            <span class="labels">
+                            {% if 'r2g' in item.categories %}
+                                <span class="r2g">R2G</span>
+                            {% endif %}
+                            {% if 'cf' in item.categories %}
+                                <span class="cf">CF</span>
+                            {% endif %}
+                            </span>
+                        {% endif %}
+                    </h3>
+                    {% if 'plugins' in current_page.url %}
+                        <p>{{ item.description }}</p>
+                    {% endif %}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

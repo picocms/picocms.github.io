@@ -1,0 +1,56 @@
+{% set gallery_key = gallery %}
+{% set gallery = meta.galleries[gallery_key] %}
+<div class="gallery-wrapper gallery-{{ gallery.style }}">
+    {% if gallery.style == 'carousel' or gallery.style == 'carousel-box' %}
+        <div class="category-wrapper">
+            <div class="category-info">
+                <h3>{{ gallery.headline | markdown | replace({'<p>': '', '</p>': ''}) }}</h3>
+                {{ gallery.description | markdown }}
+            </div>
+            <div class="carousel-wrapper">
+                <div class="touchcarousel touch-carousel">
+                    <ul class="touchcarousel-container">
+    {% endif %}
+
+    {% for image in gallery.images %}
+        {% if gallery.style == 'carousel' or gallery.style == 'carousel-box' %}
+            <li class="touchcarousel-item item-block">
+        {% else %}
+            <div class="fancybox" style="{{ image.styles }}">
+        {% endif %}
+
+        {% if gallery.style == 'overlay' %}
+            <a href="{{ base_url }}{{ image.fullsize }}" class="fancybox-media" data-title-id="title-{{ loop.index0 }}" rel="{{ gallery_key }}">
+                <div class="overlay">
+                    <h3>{{ image.heading | markdown | replace({'<p>': '', '</p>': ''}) }}</h3>
+                    <span class="meta">{{ image.description | markdown | replace({'<p>': '', '</p>': ''}) }}</span>
+                </div>
+                <img src="{{ base_url }}{{ image.thumbnail }}" alt="">
+            </a>
+        {% else %}
+            <img src="{{ base_url }}{{ image.thumbnail }}" alt="">
+            <a href="{{ base_url }}{{ image.fullsize }}" class="fancybox-media" data-title-id="title-{{ loop.index0 }}" rel="{{ gallery_key }}">
+                <span class="link"></span>
+            </a>
+        {% endif %}
+
+        <div id="title-{{ loop.index0 }}" class="info hidden">
+            <h2>{{ image.heading | markdown | replace({'<p>': '', '</p>': ''}) }}</h2>
+            <div class="fancybody">{{ image.description | markdown | replace({'<p>': '', '</p>': ''}) }}</div>
+        </div>
+
+        {% if gallery.style == 'carousel' or gallery.style == 'carousel-box' %}
+            </li>
+        {% else %}
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    {% if gallery.style == 'carousel' or gallery.style == 'carousel-box' %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="clear"></div>
+    {% endif %}
+</div>

@@ -1,0 +1,181 @@
+{% include 'includes/documentHeader.twig' %}
+<head>
+
+    {% include 'includes/headInclude.twig' %}
+    <title>{% if meta.title %}{{ meta.title }} | {{ site_title }}{% else %}{{ site_title }} - {{ config.description }}{% endif %}</title>
+    {% if current_page %}
+        <link href="{{ current_page.url }}" rel="canonical" />
+    {% endif %}
+
+</head>
+<body class="full-layout docs-layout">
+
+    <div class="body-wrapper">
+        <div class="top-wrapper">
+            {% include 'includes/pageHeader.twig' %}
+        </div>
+
+        <div class="light-wrapper">
+            <div class="inner">
+                {% include 'includes/pageHeadline.twig' %}
+
+                {% set relatedPagesContent %}
+                    <p>
+                        <strong>You didn't find what you were looking for?</strong>
+                        Check out the following related pages:
+                    </p>
+                    <ul>
+                        {% for item in meta.more %}
+                            <li><a href="{{ base_url }}{{ item[0] }}">
+                                {{ item[1] | markdown | replace({'<p>': '', '</p>': ''}) }}
+                            </a></li>
+                        {% endfor %}
+                    </ul>
+                {% endset %}
+
+                {% set editPageContent %}
+                    {% if meta.collection %}
+                        {% set editPageUrl = config.gh_pages_url ~ '/tree/' ~ config.gh_pages_branch ~ '/_' ~ meta.collection %}
+                    {% else %}
+                        {% set editPageUrl = config.gh_pages_url ~ '/edit/' ~ config.gh_pages_branch ~ '/' ~ current_page.id %}
+                    {% endif %}
+
+                    <a href="{{ editPageUrl }}" title="Open this documentation on GitHub">
+                        <img src="{{ theme_url }}/images/GitHub-Mark-32px.png" alt="Open this documentation on GitHub" class="page-appendix-icon" />
+                    </a>
+                    Found a typo? Something is wrong in this documentation? Just <a href="{{ editPageUrl }}">fork and edit</a> it!
+                {% endset %}
+
+                {% if meta.collection or meta.toc %}
+                    {% if meta.collection %}
+                        {% set items = pages() | filter(p => p.meta.collection == meta.collection) | sort((a, b) => a.meta.nav <=> b.meta.nav) %}
+                    {% endif %}
+
+                    {# Pre-compute tocItemCount: Twig includes don't propagate {% set %} back to the parent scope #}
+                    {% if meta.toc %}
+                        {% set tocItemCount = meta.toc | length %}
+                    {% elseif meta.collection %}
+                        {% set ns_tocItemCount = 0 %}
+                        {% for item in items %}
+                            {% if item.meta.toc and item.meta.nav > 0 %}
+                                {% set ns_tocItemCount = ns_tocItemCount + (item.meta.toc | length) %}
+                            {% endif %}
+                        {% endfor %}
+                        {% set tocItemCount = ns_tocItemCount %}
+                    {% else %}
+                        {% set tocItemCount = 0 %}
+                    {% endif %}
+
+                    {% set tocBaseUrl = current_page.url %}
+                    {% set tocContent %}
+                        {% if meta.toc %}
+                            {% set toc = meta.toc %}
+                            {% include 'includes/tocItem.twig' %}
+                        {% else %}
+                            {% for item in items %}
+                                {% if item.meta.toc and item.meta.nav > 0 %}
+                                    {% set toc = item.meta.toc %}
+                                    {% include 'includes/tocItem.twig' %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endset %}
+
+                    {% set pageContent %}
+                        {% if meta.collection %}
+                            {% for item in items %}
+                                {% if item.meta['ref-collection'] and item.meta['ref-page'] %}
+                                    {% set refRelativePath = '_' ~ item.meta['ref-collection'] ~ '/' ~ item.meta['ref-page'] %}
+
+                                    <!-- {{ item.id }} references {{ refRelativePath }} -->
+                                    {% set ns_found = false %}
+                                    {% for refPage in pages() | filter(p => p.meta.collection == item.meta['ref-collection']) %}
+                                        {% if not ns_found and refPage.id == refRelativePath %}
+                                            <!-- contents of {{ refPage.id }} -->
+                                            {{ refPage.content | raw }}
+                                            {% set ns_found = true %}
+                                        {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    <!-- contents of {{ item.id }} -->
+                                    {{ item.content | raw }}
+                                {% endif %}
+
+                                {% if not loop.last %}<hr />{% endif %}
+                            {% endfor %}
+                        {% else %}
+                            <!-- contents of {{ current_page.id }} -->
+                            {% if meta.string_load %}
+                                {{ include(template_from_string(content)) }}
+                            {% else %}
+                                {{ content }}
+                            {% endif %}
+                        {% endif %}
+                    {% endset %}
+
+                    {% if meta.collection %}
+                        <!-- contents of {{ current_page.id }} -->
+                        <div class="justify">
+                            {{ content }}
+                        </div>
+                    {% endif %}
+
+                    {% if tocItemCount > 0 %}
+                        <div class="one-fourth">
+                            <ul data-items="{{ tocItemCount }}">
+                                {{ tocContent | raw }}
+                            </ul>
+
+                            {% if meta.more %}
+                                <div class="related-pages">
+                                    {{ relatedPagesContent | raw }}
+                                </div>
+                            {% endif %}
+
+                            <p class="github-edit">
+                                {{ editPageContent | raw }}
+                            </p>
+                        </div>
+                        <div class="three-fourth last justify">
+                            {{ pageContent | raw }}
+                        </div>
+                        <div class="clear"></div>
+                    {% else %}
+                        <div class="justify">
+                            {{ pageContent | raw }}
+                        </div>
+
+                        {% if meta.more %}
+                            <div class="page-appendix related-pages">
+                                {{ relatedPagesContent | raw }}
+                            </div>
+                        {% endif %}
+
+                        <p class="page-appendix github-edit">
+                            {{ editPageContent | raw }}
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <!-- contents of {{ current_page.id }} -->
+                    <div class="justify">
+                        {{ content }}
+                    </div>
+
+                    {% if meta.more %}
+                        <div class="page-appendix related-pages">
+                            {{ relatedPagesContent | raw }}
+                        </div>
+                    {% endif %}
+
+                    <p class="page-appendix github-edit">
+                        {{ editPageContent | raw }}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% include 'includes/pageFooter.twig' %}
+    </div>
+
+</body>
+{% include 'includes/documentFooter.twig' %}

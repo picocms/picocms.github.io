@@ -9,3 +9,9 @@ desktop.ini
 # Mac OS X
 .DS_Store
 ._*
+
+# Composer
+*.lock
+/composer.phar
+/vendor
+

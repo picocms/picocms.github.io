@@ -1,0 +1,14 @@
+{% if meta.headline or meta.title %}
+    <h1 class="aligncenter">
+        {% if meta.headline %}
+            {{ meta.headline | markdown | replace({'<p>': '', '</p>': ''}) | raw }}
+        {% else %}
+            {{ meta.title }}
+        {% endif %}
+    </h1>
+{% endif %}
+{% if meta.description %}
+    <p class="description aligncenter">
+        {{ meta.description | markdown | replace({'<p>': '', '</p>': ''}) | raw }}
+    </p><br />
+{% endif %}

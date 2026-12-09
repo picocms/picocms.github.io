@@ -1,21 +1,33 @@
 Pico
 ====
 
-This is the repository of [Pico's official website](https://picocms.org/). Pico is a stupidly simple, blazing fast, flat file CMS.
+[![License](https://picocms.github.io/badges/pico-license.svg)](https://github.com/picocms/pico-composer/blob/master/LICENSE)
+[![Version](https://picocms.github.io/badges/pico-version.svg)](https://github.com/picocms/pico-composer#install)
+[![Libera.Chat](https://picocms.github.io/badges/pico-chat.svg)](https://web.libera.chat/#picocms)
 
-For information about how to edit the contents of this website, please refer to the ["Contributing" section](https://github.com/picocms/Pico/#contributing) of the main repository.
+Pico is a stupidly simple, blazing fast, flat file CMS.
 
-Technology
+Visit us at http://picocms.org/ and see http://picocms.org/about/ for more info.
+
+This is Pico's [Composer][] starter project. `picocms/pico-composer` is the frame for basically all Pico installations starting with Pico 2.0, but doesn't consist of any considerable code itself. It's main purpose is to simply depend on Pico. Please refer to the ["Install"][MainRepoInstall] and ["Upgrade"][MainRepoUpgrade] sections of our main repository for information about how to install, upgrade and use Pico.
+
+Screenshot
 ----------
 
-* GitHub Pages
-    - [Jekyll](https://jekyllrb.com/)
-* Theme
-    - [Webpaint](http://themes.iki-bir.com/webpaint/multipage/full/) theme by [elemis](http://iki-bir.com)
-* Analytics
-    - [Clicky Analytics](https://getclicky.com)
+![Pico Screenshot](https://picocms.github.io/screenshots/pico-21.png)
 
-Contact
--------
+Getting Help
+------------
 
-Pico was made by [Gilbert Pellegrom](http://gilbert.pellegrom.me/) and is maintained by [The Pico Community](https://github.com/picocms/Pico/graphs/contributors). The best way to contact us is by joining us on [#picocms on Libera.Chat](https://web.libera.chat/#picocms) or by creating a new [Issue](https://github.com/picocms/Pico/issues/new) on [GitHub](https://github.com/picocms/Pico).
+Please refer to the ["Getting Help" section][MainRepoGettingHelp] of our main repository.
+
+Contributing
+------------
+
+Please refer to the ["Contributing" section][MainRepoContributing] of our main repository.
+
+[Composer]: https://getcomposer.org/
+[MainRepoInstall]: https://github.com/picocms/Pico#install
+[MainRepoUpgrade]: https://github.com/picocms/Pico#upgrade
+[MainRepoGettingHelp]: https://github.com/picocms/Pico#getting-help
+[MainRepoContributing]: https://github.com/picocms/Pico#contributing

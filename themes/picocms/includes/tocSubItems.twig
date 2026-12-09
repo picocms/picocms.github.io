@@ -1,0 +1,15 @@
+{% for key, subItem in subItems %}
+    {% if key != '_title' %}
+        <li>
+            {% if subItem._title %}
+                <a href="{{ tocBaseUrl }}#{{ key }}">{{ subItem._title | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
+                <ul>
+                    {% set subItems = subItem %}
+                    {% include 'includes/tocSubItems.twig' %}
+                </ul>
+            {% else %}
+                <a href="{{ tocBaseUrl }}#{{ key }}">{{ subItem | markdown | replace({'<p>': '', '</p>': ''}) }}</a>
+            {% endif %}
+        </li>
+    {% endif %}
+{% endfor %}

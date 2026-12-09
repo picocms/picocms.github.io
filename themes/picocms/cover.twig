@@ -1,0 +1,43 @@
+{% include 'includes/documentHeader.twig' %}
+<head>
+
+    {% include 'includes/headInclude.twig' %}
+    <title>{{ meta.title ? config.title ~ " - " }}{{ config.description }}</title>
+    <meta name="description" content="Pico is a flat file CMS, this means there is no administration backend and database to deal with. You simply create .md files in the 'content' folder and that becomes a page." />
+    <link href="{{base_url}}" rel="canonical" />
+
+</head>
+<body class="full-layout cover-layout">
+
+    <div class="body-wrapper">
+        <div class="top-wrapper">
+            {% include 'includes/pageHeader.twig' %}
+
+            <div class="bannercontainer">
+                <div class="banner">
+                    <ul>
+                        <li data-transition="fade">
+                            <img src="{{ theme_url }}/images/art/slider-transparent.png" alt="" />
+                            <div class="caption sfl huge" data-x="290" data-y="90" data-speed="300" data-start="100" data-easing="easeOutExpo">Introducing</div>
+                            <div class="caption sft huge" data-x="600" data-y="90" data-speed="300" data-start="800" data-easing="easeOutExpo"><strong>Pico {{ config.version_milestone }}</strong></div>
+                            <div class="caption sfl big" data-x="center" data-y="176" data-speed="300" data-start="1100" data-easing="easeOutExpo">A stupidly <em>simple</em> <span class="colored">&amp;</span> blazing <em>fast</em>, flat file CMS.</div>
+                            <div class="caption sfr big" data-x="center" data-y="245" data-speed="300" data-start="1400" data-easing="easeOutExpo">Making the web easy.</div>
+                            <div class="caption sfb" data-x="center" data-y="329" data-speed="300" data-start="1700" data-easing="easeOutExpo">
+                                <a href="{{ base_url }}/?download/" class="button">Download Now</a>
+                                <a href="{{ base_url }}/?about/" class="button gray">Learn More</a><br />
+                                or <a href="{{ base_url }}/?in-depth/upgrade-pico-21/">Upgrade</a> your Pico installation
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="tp-bannertimer tp-bottom"></div>
+                </div>
+            </div>
+        </div>
+
+        {{ content }}
+
+        {% include 'includes/pageFooter.twig' %}
+    </div>
+
+</body>
+{% include 'includes/documentFooter.twig' %}
